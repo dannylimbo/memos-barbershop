@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Memos Barber Shop – Design.md */
+:root {
+  --color-black: #111111;
+  --color-charcoal: #1f1f1f;
+  --color-barber-red: #b51f2a;
+  --color-deep-red: #7f141d;
+  --color-cream: #f3e4c7;
+  --color-warm-beige: #d8c29a;
+  --color-wood-brown: #8a5a35;
+  --color-dark-green: #2f3f37;
+  --color-white: #ffffff;
+  --color-light-gray: #f5f5f5;
+  --color-text-gray: #5f5f5f;
+  --color-barber-blue: #244f9e;
+
+  --background: var(--color-white);
+  --foreground: var(--color-black);
+  --surface: var(--color-light-gray);
+  --surface-elevated: var(--color-cream);
+  --surface-dark: var(--color-charcoal);
+  --surface-darker: var(--color-black);
+  --text-muted: var(--color-text-gray);
+  --text-on-dark: var(--color-white);
+  --text-cream: var(--color-cream);
+  --accent: var(--color-barber-red);
+  --accent-hover: var(--color-deep-red);
+  --accent-green: var(--color-dark-green);
+  --accent-wood: var(--color-wood-brown);
+  --border: rgba(17, 17, 17, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-darker: var(--surface-darker);
+  --color-muted: var(--text-muted);
+  --color-on-dark: var(--text-on-dark);
+  --color-cream: var(--text-cream);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-green: var(--accent-green);
+  --color-accent-wood: var(--accent-wood);
+  --color-border: var(--border);
+  --color-border-dark: var(--border-dark);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-montserrat);
+  --font-logo: var(--font-lobster);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 900;
+}
+
+.font-logo {
+  font-family: var(--font-lobster), cursive;
+}
+
+.barber-stripe {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-barber-red) 0px,
+    var(--color-barber-red) 12px,
+    var(--color-white) 12px,
+    var(--color-white) 24px,
+    var(--color-barber-blue) 24px,
+    var(--color-barber-blue) 36px
+  );
+}
+
+.section-divider {
+  width: 54px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.section-padding {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: 5.625rem;
+    padding-bottom: 5.625rem;
+  }
+}
+
+.section-container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 80rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-container {
+    padding-left: 7.5rem;
+    padding-right: 7.5rem;
+  }
+}
+
+.hours-card {
+  border: 1px solid var(--border-dark);
+  border-left: 5px solid var(--color-barber-red);
+  padding: 2.25rem;
+}
+
+.card {
+  border: 1px solid var(--border);
+  background-color: #ffffff;
+}
+
+.card-muted {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.card-on-dark {
+  border: 1px solid var(--border-dark);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.icon-badge {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.75rem;
+  color: var(--accent);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: fade-in-up 0.6s ease forwards;
+}
+
+.hero-animate-delay-1 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.hero-animate-delay-2 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.hero-animate-delay-3 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-animate,
+  .hero-animate-delay-1,
+  .hero-animate-delay-2,
+  .hero-animate-delay-3 {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
